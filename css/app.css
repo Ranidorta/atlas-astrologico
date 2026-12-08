@@ -257,3 +257,38 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
 .print-only { display: none; }
 .fade-in { animation: rise .3s ease; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ===================================================== Ilustrações e letra grande */
+html[data-font="g"] { font-size: 18px; } html[data-font="g"] body { font-size: 21px; }
+html[data-font="gg"] { font-size: 20px; } html[data-font="gg"] body { font-size: 24px; }
+svg.illus { display: block; width: 100%; height: auto; max-width: 260px; margin: 0 auto; }
+svg.illus.wide { max-width: 640px; }
+.memory { background: linear-gradient(180deg, var(--paper), var(--paper-2)); border: 2px solid var(--gold-soft); border-radius: var(--radius); padding: 1rem 1.2rem 1.2rem; }
+.memory h2 { margin-top: .2em; }
+.memory-art { margin: .4rem 0 1rem; }
+.memory-art > svg.illus:not(.wide) { max-width: 300px; }
+.memory-art > svg + svg { margin-top: 1rem; }
+.memory-hook { font-size: 1.25em; line-height: 1.55; margin: 0; padding: .9rem 1.1rem; background: var(--paper); border-left: 6px solid var(--gold); border-radius: 10px; }
+.pic-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: .5rem 0; }
+.pic-row > svg.illus { flex: 1 1 140px; max-width: 200px; margin: 0; }
+.pic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .8rem; margin: .8rem 0; }
+.pic-grid > svg.illus { max-width: none; }
+.pics-banner { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; text-decoration: none; color: inherit; border: 2px solid var(--gold-soft); }
+.pics-banner svg.illus { width: 70px; flex: 0 0 70px; margin: 0; }
+.pics-banner span { display: flex; flex-direction: column; } .pics-banner b { font-size: 1.2em; } .pics-banner small { font-size: .9em; }
+@media (max-width: 560px) { .pics-banner svg.illus:nth-child(n+2) { display: none; } }
+.deck-card { display: flex !important; align-items: center; gap: 1rem; }
+.deck-card .deck-prev { flex: 0 0 90px; } .deck-card .deck-prev svg { width: 90px; } .deck-card h3 { margin: 0; }
+.flash { max-width: 460px; margin: 1rem auto; background: var(--paper); border: 2px solid var(--gold-soft); border-radius: 22px; padding: 1.2rem; box-shadow: var(--shadow); cursor: pointer; text-align: center; min-height: 360px; }
+.flash.flipped { border-color: var(--gold); }
+.flash svg.illus { max-width: 300px; }
+.flash-ask { font-size: 1.15em; color: var(--ink-2); margin: .8rem 0 0; }
+.flash-name { font: 700 1.7em var(--serif); margin: .6rem 0 .3rem; }
+.flash-hook { font-size: 1.2em; line-height: 1.5; margin: .3rem 0 0; }
+.flash-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.flash-count { font: 600 1.05em var(--sans); color: var(--ink-2); }
+.btn.big { font-size: 1.1em; padding: .8rem 1.4rem; min-height: 52px; }
+@media (prefers-reduced-motion: no-preference) { .flash { animation: flipin .25s ease-out; } }
+@keyframes flipin { from { transform: scale(.96); opacity: .6; } to { transform: none; opacity: 1; } }
+.q-svg svg.illus { max-height: 280px; max-width: 280px; }
+@media print { .memory { break-inside: avoid; } .memory-art svg.illus { max-width: 220px; } .memory-art svg.illus.wide { max-width: 480px; } .pic-grid { grid-template-columns: repeat(6, 1fr); } }

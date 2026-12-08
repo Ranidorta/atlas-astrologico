@@ -5,6 +5,7 @@
 import { SIGNS, S, PLANETS, P, TRAD_PLANETS, ASPECTS, ELEMENTS, MODALITIES, POLARITIES, HOUSES, opposite, signRelation, sep, nearestAspect, fmtLon, norm } from '../data/astro.js';
 import { aspectGeometry, zodiacWheel } from '../diagrams/svg.js';
 import { pick, sample, rand, shuffle } from '../core/util.js';
+import { signArt, planetArt, elementArt, houseArt, aspectArt, signHook, planetHook, elementHook, aspectHook, HOUSE_WORDS } from '../diagrams/illus.js';
 
 const others = (all, right, n = 3) => sample(all.filter(x => x !== right), n);
 const mc = (q, right, wrongs, e, tag, extra = {}) => ({ t: 'mc', q, o: [right, ...wrongs], a: 0, e, tag, ...extra });
@@ -37,14 +38,19 @@ const G = {
   houseType: () => { const h = pick(HOUSES); return mc(`A casa ${h.n} é:`, h.type, ['angular', 'sucedente', 'cadente'].filter(x => x !== h.type), `Angulares 1-4-7-10; sucedentes 2-5-8-11; cadentes 3-6-9-12.`, 'casas'); },
   planetGroup: () => { const p = pick(PLANETS); return mc(`${p.name} é um planeta:`, p.group, ['pessoal', 'social', 'transpessoal'].filter(x => x !== p.group), `${p.name}: ${p.group}.`, 'planetas'); },
   dispositor: () => { const p = pick(TRAD_PLANETS), s = pick(SIGNS); return mc(`${p.name} em ${s.name}: quem é o dispositor (regência tradicional)?`, P[s.ruler].name, others(TRAD_PLANETS.map(x => x.name), P[s.ruler].name), `O dispositor é o regente do signo ocupado: ${s.name} → ${P[s.ruler].name}.`, 'dispositores'); },
+  // Exercícios com figuras (para quem aprende pela imagem)
+  picSign: () => { const s = pick(SIGNS); return mc('Que signo esta figura representa?', s.name, others(SIGNS, s).map(x => x.name), `É ${s.name}: ${signHook(s.id)}`, 'figuras', { svg: signArt(s.id, false) }); },
+  picPlanet: () => { const p = pick(PLANETS); return mc('Que planeta esta figura representa?', p.name, others(PLANETS, p).map(x => x.name), `É ${p.name}. ${planetHook(p.id)}`, 'figuras', { svg: planetArt(p.id, false) }); },
+  picElement: () => { const e = pick(Object.values(ELEMENTS)); return mc('Que elemento esta figura representa?', e.name, Object.values(ELEMENTS).filter(x => x !== e).map(x => x.name), elementHook(e.id), 'figuras', { svg: elementArt(e.id, false) }); },
+  picHouse: () => { const n = rand(1, 12); const lab = (k) => `Casa ${k} · ${HOUSE_WORDS[k][0]}`; const wr = sample(Array.from({ length: 12 }, (_, i) => i + 1).filter(k => k !== n), 3); return mc('Esta figura representa qual casa (área da vida)?', lab(n), wr.map(lab), `Casa ${n}: ${HOUSE_WORDS[n][1]}.`, 'figuras', { svg: houseArt(n, false) }); },
+  picAspect: () => { const a = pick(ASPECTS.filter(x => ['conjuncao', 'sextil', 'quadratura', 'trigono', 'oposicao', 'quincuncio'].includes(x.id))); const pool = ASPECTS.filter(x => ['conjuncao', 'sextil', 'quadratura', 'trigono', 'oposicao', 'quincuncio'].includes(x.id)); return mc('Que aspecto esta figura representa?', a.name, others(pool, a).map(x => x.name), aspectHook(a.id), 'figuras', { svg: aspectArt(a.id, a.name, false) }); },
 };
-
 // Quais geradores servem a cada módulo
 const BY_MODULE = {
-  m1: ['absLon', 'wheelSign'], m2: ['absLon', 'opposite', 'relation', 'wheelSign', 'glyphSign'],
-  m3: ['glyphSign', 'signGlyph', 'signRuler', 'opposite', 'signElement', 'signModality'], m4: ['signElement', 'signModality', 'signPolarity', 'classify'],
-  m5: ['glyphPlanet', 'planetGroup', 'dignity'], m6: ['dignity', 'dispositor'], m7: ['houseType'],
-  m8: ['distance', 'identifyAspect', 'diagramAspect', 'aspectAngle'], m9: ['dispositor', 'signRuler'], m10: ['identifyAspect', 'distance'],
+  m1: ['absLon', 'wheelSign'], m2: ['absLon', 'opposite', 'relation', 'wheelSign', 'glyphSign', 'picSign', 'picSign'],
+  m3: ['glyphSign', 'signGlyph', 'signRuler', 'opposite', 'signElement', 'signModality', 'picSign', 'picSign'], m4: ['signElement', 'signModality', 'signPolarity', 'classify', 'picElement'],
+  m5: ['glyphPlanet', 'planetGroup', 'dignity', 'picPlanet', 'picPlanet'], m6: ['dignity', 'dispositor'], m7: ['houseType', 'picHouse', 'picHouse'],
+  m8: ['distance', 'identifyAspect', 'diagramAspect', 'aspectAngle', 'picAspect'], m9: ['dispositor', 'signRuler'], m10: ['identifyAspect', 'distance'],
   m11: ['distance', 'dispositor', 'dignity', 'houseType'], m12: ['dignity', 'dispositor', 'identifyAspect'],
 };
 export const GENERATOR_NAMES = Object.keys(G);

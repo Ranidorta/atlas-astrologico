@@ -1,5 +1,5 @@
 // Arquivo gerado por tools/gerar_cache.py — não edite à mão.
-self.ATLAS_VERSION = 'e26481a0e592';
+self.ATLAS_VERSION = '991b04607bc7';
 self.ATLAS_FILES = [
  "./",
  "index.html",
@@ -21,11 +21,13 @@ self.ATLAS_FILES = [
  "js/content/m10.js",
  "js/content/m11.js",
  "js/content/m12.js",
+ "js/content/pictures.js",
  "js/core/store.js",
  "js/core/util.js",
  "js/data/astro.js",
  "js/data/glossary.js",
  "js/data/library.js",
+ "js/diagrams/illus.js",
  "js/diagrams/labs.js",
  "js/diagrams/svg.js",
  "js/exercises/generators.js",

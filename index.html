@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/print.css" media="print">
   <script>
     // aplica o tema salvo antes da primeira pintura (evita "piscar")
+    try { const fz = localStorage.getItem('atlas-font'); if (fz) document.documentElement.dataset.font = fz; } catch (e) {}
     try { const t = localStorage.getItem('atlas-theme'); if (t) document.documentElement.dataset.theme = t;
       else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
   </script>
@@ -35,7 +36,8 @@
       <a href="#/aprendizado" data-nav="aprendizado">Meu aprendizado</a>
     </nav>
     <div class="topstats" id="topstats"></div>
-    <button class="icon-btn" id="btn-theme" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro">◐</button>
+    <button class="icon-btn" id="btn-font" aria-label="Tamanho da letra" title="Tamanho da letra" style="font-weight:700;font-family:Georgia,serif">A<small style="font-size:.7em">A</small></button>
+      <button class="icon-btn" id="btn-theme" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro">◐</button>
   </header>
 
   <main id="app" tabindex="-1">

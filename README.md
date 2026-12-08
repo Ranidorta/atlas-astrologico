@@ -8,6 +8,12 @@ instalável (PWA), offline, sem login, sem servidor, sem custo.
   interpretação simbólica → exercícios → resumo). Etapa A (técnica) sempre
   antes da Etapa B (simbólica).
 - Diagramas SVG originais gerados por código a partir dos dados.
+- Ilustrações para quem aprende pela imagem: cada aula abre com "Imagem para
+  lembrar" (figura + frase simples). Há figuras dos signos, planetas,
+  elementos, modalidades, casas e aspectos, e cenas explicativas (o teatro do
+  mapa, as estações, a retrogradação como ultrapassagem na estrada e outras).
+- Cartões ilustrados (#/cartoes) e exercícios de reconhecer figuras.
+- Botão "AA" para letra grande ou muito grande.
 - 7 laboratórios interativos: zodíaco, aspectos (arrastar planetas), matriz de
   dignidades, sistemas de casas (Placidus, Signos Inteiros, Iguais, Porfírio),
   dispositores, configurações e analisador técnico do mapa (13 passos).

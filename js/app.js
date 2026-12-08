@@ -16,6 +16,7 @@ const routes = [
   [/^#\/imprimir\/(m\d+)$/, (m) => V.printModule(m), 'modulos'],
   [/^#\/pratica$/, () => V.practice(), 'aprendizado'],
   [/^#\/revisao$/, () => V.review(), 'aprendizado'],
+  [/^#\/cartoes(?:\/(\w+))?$/, (d) => V.cards(d), 'home'],
   [/^#\/laboratorios$/, () => V.labs(), 'laboratorios'],
   [/^#\/lab\/(\w+)$/, (k) => V.labView(k), 'laboratorios'],
   [/^#\/glossario(?:\/(.*))?$/, (q) => V.glossary(q ? decodeURIComponent(q) : ''), 'glossario'],
@@ -49,6 +50,15 @@ function theme() {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('atlas-theme', root.dataset.theme); } catch (e) {}
     document.querySelector('meta[name=theme-color]').content = root.dataset.theme === 'dark' ? '#07101f' : '#0f1c33';
+  };
+  // Tamanho da letra: normal → grande → muito grande
+  const sizes = ['', 'g', 'gg'], names = { '': 'Letra normal', g: 'Letra grande', gg: 'Letra muito grande' };
+  const fb = document.getElementById('btn-font');
+  if (fb) fb.onclick = () => {
+    const cur = root.dataset.font || ''; const next = sizes[(sizes.indexOf(cur) + 1) % sizes.length];
+    if (next) root.dataset.font = next; else delete root.dataset.font;
+    try { localStorage.setItem('atlas-font', next); } catch (e) {}
+    toast(names[next]);
   };
 }
 

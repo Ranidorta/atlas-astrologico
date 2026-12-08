@@ -7,6 +7,9 @@ import { REFS, SCHOOL } from '../data/library.js';
 import { LABS, mountLabs } from '../diagrams/labs.js';
 import { zodiacWheel } from '../diagrams/svg.js';
 import { generate, mixed, regenerate } from '../exercises/generators.js';
+import { pictureFor } from '../content/pictures.js';
+import { signArt, planetArt, elementArt, modalityArt, houseArt, aspectArt, signHook, planetHook, elementHook, modalityHook, aspectHook, HOUSE_WORDS } from '../diagrams/illus.js';
+import { SIGNS, PLANETS, ASPECTS, ELEMENTS, MODALITIES } from '../data/astro.js';
 import { runQuiz } from './quiz.js';
 import { esc, figure, shuffle, toast, download, $ } from '../core/util.js';
 import * as store from '../core/store.js';
@@ -46,6 +49,7 @@ export function home() {
       <div class="card stat"><b>🔥 ${store.currentStreak()}</b><span>dias seguidos · meta diária ${Math.min(s.daily.day === store.today() ? s.daily.xp : 0, s.daily.goal)}/${s.daily.goal} XP</span></div>
       <a class="card stat" href="#/revisao" style="text-decoration:none;color:inherit"><b>${due}</b><span>revisões pendentes</span></a>
     </div>
+    <a class="card pics-banner" href="#/cartoes">${signArt('leao', false)}${planetArt('sol', false)}${elementArt('agua', false)}<span><b>🖼 Cartões ilustrados</b><small>Aprenda pelas figuras: signos, planetas, elementos, casas e aspectos.</small></span></a>
     <h2>Módulos</h2>${moduleGrid()}
     <div class="grid grid-3" style="margin-top:1.5rem">
       <a class="card module-card" href="#/laboratorios"><span class="num">FERRAMENTAS</span><h3>◎ Laboratórios</h3><p>Zodíaco, aspectos, dignidades, casas, dispositores, configurações e leitura do mapa.</p></a>
@@ -99,7 +103,9 @@ function visuals(l, forPrint) {
 }
 export function lessonBody(m, l, forPrint = false) {
   const arr = (x) => Array.isArray(x) ? `<ul class="learn">${x.map(i => `<li>${i}</li>`).join('')}</ul>` : x;
+  const pic = pictureFor(m.id, l.id);
   return [
+    pic ? `<section class="section memory" id="s0"><h2><span class="n">✦</span>Imagem para lembrar</h2>${pic.art ? `<div class="memory-art">${pic.art()}</div>` : ''}<p class="memory-hook">${pic.hook}</p></section>` : '',
     section(1, 'O que você vai aprender', arr(l.learn)),
     section(2, 'Definição técnica', l.def && `<div class="def">${l.def}</div>`, 'a'),
     section(3, 'Explicação detalhada', l.body),
@@ -195,6 +201,41 @@ export function labView(k) {
   mountLabs(app());
 }
 
+// ----------------------------------------------------------------- Cartões ilustrados
+const DECKS = {
+  signos: { title: 'Signos', icon: '♈︎', cards: () => SIGNS.map(s => ({ art: signArt(s.id, false), glyph: s.glyph, name: s.name, hook: signHook(s.id) })) },
+  planetas: { title: 'Planetas', icon: '☉︎', cards: () => PLANETS.map(p => ({ art: planetArt(p.id, false), glyph: p.glyph, name: p.name, hook: planetHook(p.id) })) },
+  elementos: { title: 'Elementos e modalidades', icon: '△', cards: () => [...Object.keys(ELEMENTS).map(e => ({ art: elementArt(e, false), glyph: '', name: ELEMENTS[e].name, hook: elementHook(e) })), ...Object.keys(MODALITIES).map(m => ({ art: modalityArt(m, false), glyph: '', name: MODALITIES[m].name, hook: modalityHook(m) }))] },
+  casas: { title: 'Casas', icon: '⌂', cards: () => Array.from({ length: 12 }, (_, i) => ({ art: houseArt(i + 1, false), glyph: '', name: `Casa ${i + 1} · ${HOUSE_WORDS[i + 1][0]}`, hook: `A casa ${i + 1} fala de: ${HOUSE_WORDS[i + 1][1]}.` })) },
+  aspectos: { title: 'Aspectos', icon: '△', cards: () => ASPECTS.map(a => ({ art: aspectArt(a.id, a.name, false), glyph: a.glyph, name: `${a.name} (${a.angle}°)`, hook: aspectHook(a.id) })) },
+};
+export function cards(deck) {
+  const d = DECKS[deck];
+  if (!d) {
+    app().innerHTML = `<h1>🖼 Cartões ilustrados</h1><p class="lead">Aprenda olhando. Cada cartão mostra uma figura: tente lembrar o nome e depois toque para conferir.</p>
+      <div class="grid grid-2">${Object.entries(DECKS).map(([k, x]) => `<a class="card module-card deck-card" href="#/cartoes/${k}"><span class="deck-prev">${x.cards()[0].art}</span><span><h3>${x.title}</h3><p>${x.cards().length} cartões</p></span></a>`).join('')}</div>
+      <p class="note" style="margin-top:1.2rem">Dica: também há <a href="#/pratica">exercícios com figuras</a> misturados na Prática rápida e nos exercícios de cada módulo.</p>`;
+    return;
+  }
+  let list = d.cards(), i = 0, flipped = false;
+  const draw = () => {
+    const c = list[i];
+    app().innerHTML = `<a class="eyebrow" href="#/cartoes" style="text-decoration:none">‹ Cartões ilustrados</a><h1>${d.title}</h1>
+      <div class="flash ${flipped ? 'flipped' : ''}" id="flash" role="button" tabindex="0" aria-label="Virar cartão">
+        ${flipped ? `<div class="flash-back">${c.art}<div class="flash-name">${c.glyph ? `<span class="g">${c.glyph}</span> ` : ''}${c.name}</div><p class="flash-hook">${c.hook}</p></div>`
+                  : `<div class="flash-front">${c.art}<p class="flash-ask">Quem é? Toque para ver.</p></div>`}
+      </div>
+      <div class="flash-nav"><button class="btn big" id="prev" ${i === 0 ? 'disabled' : ''}>‹ Anterior</button><span class="flash-count">${i + 1} de ${list.length}</span><button class="btn big primary" id="next">${i === list.length - 1 ? 'Recomeçar' : 'Próximo ›'}</button></div>
+      <div class="row" style="justify-content:center;margin-top:.8rem"><button class="btn" id="shuffle">🔀 Embaralhar</button><a class="btn" href="#/cartoes">Outros baralhos</a></div>`;
+    const flip = () => { flipped = !flipped; draw(); };
+    $('#flash').onclick = flip; $('#flash').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+    $('#prev').onclick = () => { if (i > 0) { i--; flipped = false; draw(); } };
+    $('#next').onclick = () => { i = (i + 1) % list.length; flipped = false; draw(); };
+    $('#shuffle').onclick = () => { list = shuffle(list); i = 0; flipped = false; draw(); toast('Cartões embaralhados'); };
+  };
+  draw();
+}
+
 // ----------------------------------------------------------------- Glossário
 export function glossary(q = '') {
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -220,7 +261,7 @@ export function library() {
 export function learning() {
   const s = store.get(); const tags = Object.entries(s.tags).map(([k, v]) => ({ k, ...v, pct: Math.round(100 * v.right / (v.right + v.wrong)) })).filter(t => t.right + t.wrong >= 2).sort((a, b) => a.pct - b.pct);
   const due = store.dueReviews().length; const lv = store.level();
-  const TAGN = { historia: 'História', astronomia: 'Astronomia', zodiaco: 'Zodíaco', calculo: 'Cálculos angulares', movimento: 'Movimento aparente', mapa: 'Mapa natal', relacoes: 'Relações entre signos', classificacao: 'Classificação', signos: 'Signos', elementos: 'Elementos', modalidades: 'Modalidades', polaridades: 'Polaridades', planetas: 'Planetas', regencias: 'Regências', dignidades: 'Dignidades', casas: 'Casas', aspectos: 'Aspectos', dispositores: 'Dispositores', configuracoes: 'Configurações', leitura: 'Leitura técnica', integracao: 'Integração', simbolos: 'Símbolos' };
+  const TAGN = { historia: 'História', astronomia: 'Astronomia', zodiaco: 'Zodíaco', calculo: 'Cálculos angulares', movimento: 'Movimento aparente', mapa: 'Mapa natal', relacoes: 'Relações entre signos', classificacao: 'Classificação', signos: 'Signos', elementos: 'Elementos', modalidades: 'Modalidades', polaridades: 'Polaridades', planetas: 'Planetas', regencias: 'Regências', dignidades: 'Dignidades', casas: 'Casas', aspectos: 'Aspectos', dispositores: 'Dispositores', figuras: 'Reconhecer figuras', configuracoes: 'Configurações', leitura: 'Leitura técnica', integracao: 'Integração', simbolos: 'Símbolos' };
   app().innerHTML = `<h1>Meu aprendizado</h1>
     <div class="grid grid-3"><div class="card stat"><b>${totalPct()}%</b><span>do curso</span></div><div class="card stat"><b>Nível ${lv}</b><span>${s.xp} XP</span></div>
     <div class="card stat"><b>🔥 ${store.currentStreak()}</b><span>dias seguidos (recorde ${s.streak.best})</span></div><div class="card stat"><b>${Object.values(s.modules).filter(m => m.crown).length}/12</b><span>coroas</span></div></div>
