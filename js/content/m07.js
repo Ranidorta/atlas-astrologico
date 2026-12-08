@@ -1,0 +1,78 @@
+import { zodiacWheel, houseTypes, hemispheres, HOUSE_TYPE_LEGEND } from '../diagrams/svg.js';
+import { HOUSES, P } from '../data/astro.js';
+import { table } from '../core/util.js';
+
+export default {
+  id: 'm7', n: 7, title: 'As doze casas', glyph: '⌂',
+  intro: 'As casas recortam o céu a partir do horizonte e do meridiano locais. Enquanto o signo depende da data, a casa depende da hora e do lugar. Este módulo trata dos ângulos, da classificação das casas, de hemisférios e quadrantes, dos significados e dos sistemas de casas.',
+  objectives: ['Distinguir signo de casa.', 'Definir AC, DC, MC e IC.', 'Classificar casas em angulares, sucedentes e cadentes.', 'Distinguir casa de quadrante.', 'Comparar sistemas de casas.'],
+  lessons: [
+    { id: 'l1', title: 'Conceito de casa: diferença entre signo e casa',
+      learn: ['O que é uma casa astrológica.', 'Por que signo e casa são sistemas diferentes.'],
+      def: 'Uma <b>casa</b> é um dos doze setores em que o céu local é dividido a partir do <b>horizonte</b> e do <b>meridiano</b> do lugar de nascimento. As casas resultam da <b>rotação diária</b> da Terra; os signos, do movimento <b>anual</b> do Sol.',
+      body: '<p>Em 24 horas, todos os 12 signos passam por todas as 12 casas. Por isso, o mesmo signo pode ocupar qualquer casa, dependendo da hora. Áries <b>não</b> é a casa 1: essa correspondência é apenas uma analogia didática moderna ("zodíaco natural"), não uma equivalência técnica.</p><p>A casa 1 começa no Ascendente e as casas são numeradas no sentido anti-horário (mesmo sentido do zodíaco), passando por baixo do horizonte: casas 1–6 abaixo, 7–12 acima.</p>',
+      visual: [{ title: 'Mesmo céu, dois horários', svg: () => zodiacWheel({ asc: 100, houses: Array.from({ length: 12 }, (_, i) => (100 + 30 * i) % 360), planets: [{ id: 'sol', lon: 20 }] }), caption: 'Ascendente a 10° de Câncer: o Sol a 20° de Áries está na casa 10 (Casas Iguais). Seis horas depois, o mesmo Sol estaria perto do Descendente, na casa 7.' }],
+      example: 'Sol em Áries: em quem nasceu ao amanhecer, perto do AC (casa 12 ou 1); ao meio-dia, perto do MC (casa 9 ou 10); ao entardecer, perto do DC (casa 6 ou 7); à meia-noite, perto do IC (casa 3 ou 4).',
+      compare: table(['', 'Signo', 'Casa'], [['Origem', 'Movimento anual do Sol (eclíptica)', 'Rotação diária (horizonte/meridiano)'], ['Depende de', 'Data', 'Hora e local'], ['Tamanho', 'Sempre 30°', 'Depende do sistema'], ['Responde', 'Como?', 'Onde (área de vida)?']]),
+      chart: 'Leia sempre as duas informações de cada planeta: "Vênus em Libra (signo) na casa 5 (casa)".',
+      symbolic: 'Na tradição helenística, as casas eram chamadas de "lugares" (topoi) e indicavam assuntos de vida: irmãos, filhos, doenças, profissão.',
+      summary: ['Casa: setor do céu local (horizonte e meridiano).', 'Signo: setor da eclíptica.', 'Áries ≠ casa 1.', 'Casas 1–6 abaixo do horizonte; 7–12 acima.'],
+      quiz: [{ t: 'tf', q: 'O signo de Áries corresponde tecnicamente à casa 1 em todos os mapas.', a: false, e: 'Falso. Qualquer signo pode estar em qualquer casa; a correspondência "Áries–casa 1" é só uma analogia didática.', tag: 'casas' },
+        { t: 'mc', q: 'As casas dependem principalmente de:', o: ['Hora e local de nascimento', 'Data de nascimento', 'Posição dos planetas exteriores', 'Zodíaco usado'], a: 0, e: 'São definidas pela rotação diária da Terra no lugar de nascimento.', tag: 'casas' }] },
+    { id: 'l2', title: 'Os quatro ângulos: AC, DC, MC e IC',
+      learn: ['Definição astronômica de cada ângulo.', 'Os dois eixos do mapa.'],
+      def: '<b>Ascendente (AC)</b>: ponto da eclíptica que nasce no horizonte leste. <b>Descendente (DC)</b>: ponto que se põe no horizonte oeste (oposto ao AC). <b>Meio do Céu (MC)</b>: ponto da eclíptica que culmina no meridiano superior. <b>Fundo do Céu (IC)</b>: ponto oposto ao MC.',
+      body: '<p>Os ângulos formam dois eixos: <b>horizonte</b> (AC–DC) e <b>meridiano</b> (MC–IC). O AC e o DC são sempre opostos; o MC e o IC também. Porém, o ângulo entre AC e MC <b>não</b> é necessariamente 90°: depende da latitude e da hora (por causa da obliquidade da eclíptica).</p><p>Em latitudes altas essa diferença é grande; nos polos o cálculo se torna indefinido em certos momentos.</p>',
+      visual: [{ title: 'Os quatro ângulos', svg: () => zodiacWheel({ asc: 0, houses: Array.from({ length: 12 }, (_, i) => i * 30), ticks: false }), caption: 'AC à esquerda (leste), DC à direita (oeste), MC em cima, IC embaixo — nesta figura com casas iguais, para simplificar.' }],
+      lab: 'casas',
+      example: 'Em São Paulo (≈ 23,5° S), com AC a 10° de Câncer, o MC fica em ≈ 23° de Áries — só ≈ 77° antes do AC. Com AC a 10° de Capricórnio, o MC cai em ≈ 0° de Libra, a quase 100°. Teste no laboratório movendo o tempo sideral.',
+      compare: table(['Ângulo', 'Eixo', 'Movimento diário', 'Casa'], [['AC', 'Horizonte leste', 'Nascer', 'Cúspide da 1'], ['MC', 'Meridiano superior', 'Culminação', 'Cúspide da 10 (sistemas de quadrante)'], ['DC', 'Horizonte oeste', 'Ocaso', 'Cúspide da 7'], ['IC', 'Meridiano inferior', 'Anticulminação', 'Cúspide da 4 (sistemas de quadrante)']]),
+      chart: 'Em Signos Inteiros e Casas Iguais, o MC "flutua" e pode cair na casa 9, 10 ou 11. Em sistemas de quadrante (Placidus, Koch, Regiomontanus, Porfírio), o MC é sempre a cúspide da 10.',
+      symbolic: 'AC: corpo, início, identidade. DC: o outro, parcerias. MC: ação pública, reputação. IC: raízes, lar, fim das coisas.',
+      summary: ['AC nasce, MC culmina, DC se põe, IC anticulmina.', 'AC–DC e MC–IC são sempre opostos.', 'AC–MC não é sempre 90°.'],
+      quiz: [{ t: 'mc', q: 'O Meio do Céu (MC) é:', o: ['O ponto da eclíptica que culmina no meridiano superior', 'O ponto que nasce no horizonte leste', 'Sempre 90° depois do Ascendente', 'O ponto mais alto do zodíaco'], a: 0, e: 'O MC é a interseção do meridiano superior com a eclíptica.', tag: 'casas' },
+        { t: 'tf', q: 'A distância entre o AC e o MC é sempre de 90°.', a: false, e: 'Falso: varia com latitude e hora por causa da obliquidade.', tag: 'casas' }] },
+    { id: 'l3', title: 'Angulares, sucedentes e cadentes; hemisférios e quadrantes',
+      learn: ['A classificação das casas por força.', 'Hemisférios e quadrantes.', 'A diferença entre casa e quadrante.'],
+      def: '<b>Casas angulares</b> (1, 4, 7, 10) começam nos ângulos; <b>sucedentes</b> (2, 5, 8, 11) "sucedem" os ângulos; <b>cadentes</b> (3, 6, 9, 12) "caem" dos ângulos. Um <b>quadrante</b> é o arco entre dois ângulos consecutivos e contém três casas.',
+      body: `<p><b>Hemisférios:</b> o horizonte divide o mapa em acima (casas 7–12, diurno, "sul" do mapa) e abaixo (casas 1–6, noturno, "norte"); o meridiano divide em leste (casas 10–3, do lado do AC) e oeste (casas 4–9).</p>
+<p><b>Quadrantes</b> (numerados a partir do AC no sentido das casas): Q1 = casas 1–3 (AC→IC); Q2 = 4–6 (IC→DC); Q3 = 7–9 (DC→MC); Q4 = 10–12 (MC→AC).</p>
+<p><b>Não confundir casa com quadrante:</b> um quadrante é um setor de três casas delimitado por dois ângulos. Os sistemas "de quadrante" dividem cada quadrante em três casas.</p>`,
+      visual: [{ title: 'Classificação das casas', svg: houseTypes, legend: HOUSE_TYPE_LEGEND, caption: 'As angulares começam nos quatro ângulos; sucedentes e cadentes se alternam depois de cada uma.' }, { title: 'Hemisférios do mapa', svg: hemispheres, caption: 'Acima do horizonte: casas 7–12. Abaixo: casas 1–6. Leste (lado do AC): casas 10–3. Oeste: 4–9.' }],
+      example: 'Um mapa com 7 planetas nas casas 7–12 tem ênfase no hemisfério superior: tradicionalmente, vida mais "visível", voltada ao mundo.',
+      compare: table(['Tipo', 'Casas', 'Força acidental tradicional'], [['Angular', '1, 4, 7, 10', 'Máxima'], ['Sucedente', '2, 5, 8, 11', 'Média'], ['Cadente', '3, 6, 9, 12', 'Mínima']]),
+      chart: 'Conte planetas por hemisfério e por tipo de casa. Planetas angulares são mais "visíveis" e atuantes.',
+      symbolic: 'Moderno: hemisfério superior = objetividade/vida pública; inferior = subjetividade/vida privada; leste = iniciativa própria; oeste = resposta aos outros.',
+      summary: ['Angulares 1-4-7-10; sucedentes 2-5-8-11; cadentes 3-6-9-12.', 'Quadrante = 3 casas entre dois ângulos.', 'Acima: 7–12. Abaixo: 1–6. Leste: 10–3. Oeste: 4–9.'],
+      quiz: [{ t: 'mc', q: 'Quais casas são cadentes?', o: ['3, 6, 9, 12', '2, 5, 8, 11', '1, 4, 7, 10', '1, 5, 9'], a: 0, e: 'Cadentes "caem" dos ângulos: são as últimas de cada quadrante.', tag: 'casas' },
+        { t: 'mc', q: 'O que é um quadrante?', o: ['O arco entre dois ângulos consecutivos, com três casas', 'Uma casa de 90°', 'Um aspecto de 90°', 'Um quarto de um signo'], a: 0, e: 'Quadrante ≠ casa: contém três casas.', tag: 'casas' }] },
+    { id: 'l4', title: 'Significados das casas (tradicional e moderno)',
+      learn: ['Os assuntos das doze casas.', 'As alegrias planetárias.', 'Diferenças entre tradição e modernidade.'],
+      def: 'Cada casa é associada a um conjunto de <b>assuntos de vida</b>. Os significados tradicionais derivam, em grande parte, da <b>relação geométrica com o AC</b> (aspectos ou aversão) e das <b>alegrias</b> planetárias.',
+      body: `<p>As casas 2, 6, 8 e 12 não fazem aspecto ptolomaico com o AC (estão em aversão) e foram consideradas casas difíceis; 6 e 12 são as "más casas" (doença, inimigos ocultos). As casas 3 e 9 são templos da Lua e do Sol; 5 e 11, casas de boa fortuna e bom espírito.</p>${table(['Casa', 'Tradicional', 'Moderno', 'Alegria'], HOUSES.map(h => [h.n, h.trad, h.mod, h.joy ? `${P[h.joy].glyph} ${P[h.joy].name}` : '—']))}`,
+      example: 'A casa 6 tradicionalmente significa doença e servidão por estar em aversão ao AC e ser a alegria de Marte; a leitura moderna a reinterpretou como rotina, trabalho e cuidados com a saúde.',
+      compare: '<p>A analogia moderna "casa = signo natural" (casa 7 = Libra) <b>não</b> é tradicional. A tradição deriva os significados da geometria com o AC e das alegrias.</p>',
+      chart: 'Para cada casa: qual signo está na cúspide? Onde está o seu regente? Há planetas dentro dela?',
+      symbolic: 'Leia a casa como o <b>cenário</b>: o planeta é o ator, o signo o figurino, a casa o palco.',
+      summary: ['Casas = assuntos de vida.', '2, 6, 8, 12 em aversão ao AC.', 'Alegrias: Mercúrio 1, Lua 3, Vênus 5, Marte 6, Sol 9, Júpiter 11, Saturno 12.'],
+      quiz: [{ t: 'mc', q: 'Qual planeta tem sua alegria na casa 9?', o: ['Sol', 'Júpiter', 'Mercúrio', 'Lua'], a: 0, e: 'A casa 9 é o templo do deus Sol; a 3, da deusa Lua.', tag: 'casas' },
+        { t: 'match', q: 'Associe a casa ao seu significado tradicional', pairs: [['Casa 2', 'Recursos e bens'], ['Casa 7', 'Cônjuge e parceiros'], ['Casa 10', 'Ação e reputação'], ['Casa 12', 'Inimigos ocultos']], e: 'Significados clássicos das casas.', tag: 'casas' }] },
+    { id: 'l5', title: 'Sistemas de casas',
+      learn: ['Como cada sistema divide o mapa.', 'Placidus, Signos Inteiros, Casas Iguais, Regiomontanus e Koch.', 'Vantagens, limitações e contexto histórico.'],
+      def: 'Um <b>sistema de casas</b> é o método matemático que define as doze cúspides. Todos concordam no AC; diferem no que é dividido (eclíptica, equador, tempo) e em como.',
+      body: `<ul><li><b>Signos Inteiros</b> (helenístico): a casa 1 é todo o signo do AC; cada casa seguinte é o signo seguinte. Casas de 30° exatos; o MC pode cair na 9, 10 ou 11.</li>
+<li><b>Casas Iguais</b>: casas de 30° a partir do grau do AC. O MC "flutua".</li>
+<li><b>Porfírio</b>: trisseção, em longitude, de cada quadrante entre os ângulos. O sistema de quadrante mais antigo e simples.</li>
+<li><b>Regiomontanus</b> (séc. XV): divide o <b>equador celeste</b> em 12 arcos de 30° e projeta as divisões na eclíptica por círculos que passam pelos pontos norte e sul do horizonte. Muito usado na astrologia horária (Lilly).</li>
+<li><b>Placidus</b> (séc. XVII): divide no <b>tempo</b> os semi-arcos diurno e noturno de cada grau: a cúspide da casa 11 é o grau da eclíptica que está a 1/3 do seu próprio semi-arco diurno de distância do meridiano (já percorrido desde o nascer, faltam 1/3 para culminar); a da 12, a 2/3. É o sistema mais usado no séc. XX. Indefinido acima dos círculos polares.</li>
+<li><b>Koch</b> (séc. XX, Walter Koch): baseado no tempo de ascensão do grau do MC no lugar de nascimento; também indefinido em latitudes extremas.</li></ul>`,
+      lab: 'casas',
+      example: 'Num mesmo mapa, um planeta a 2° antes da cúspide da casa 10 em Placidus pode estar na casa 10 em Signos Inteiros. Isso explica divergências de leitura entre escolas.',
+      compare: table(['Sistema', 'Divide', 'Tamanho das casas', 'MC = cúspide 10?', 'Latitudes extremas'], [['Signos Inteiros', 'Signos', '30°', 'Não', 'Funciona'], ['Casas Iguais', 'Eclíptica a partir do AC', '30°', 'Não', 'Funciona'], ['Porfírio', 'Quadrantes em longitude', 'Variável', 'Sim', 'Funciona'], ['Regiomontanus', 'Equador celeste', 'Variável', 'Sim', 'Distorce'], ['Placidus', 'Semi-arcos (tempo)', 'Variável', 'Sim', 'Indefinido'], ['Koch', 'Tempo de ascensão do MC', 'Variável', 'Sim', 'Indefinido']]),
+      chart: 'Descubra qual sistema seu programa usa. Para estudar a técnica helenística, prefira Signos Inteiros; para comparar com a literatura moderna, Placidus.',
+      symbolic: 'Não existe sistema "verdadeiro": cada um corresponde a uma ideia diferente do que é "dividir o céu local".',
+      summary: ['Todos os sistemas concordam no AC.', 'Signos Inteiros e Iguais: casas de 30°.', 'Placidus e Koch dividem o tempo; falham perto dos polos.', 'Regiomontanus divide o equador.'],
+      quiz: [{ t: 'mc', q: 'Qual sistema de casas usa os signos inteiros como casas?', o: ['Signos Inteiros', 'Placidus', 'Koch', 'Regiomontanus'], a: 0, e: 'No sistema helenístico, o signo do AC inteiro é a casa 1.', tag: 'casas' },
+        { t: 'mc', q: 'Qual sistema não pode ser calculado acima dos círculos polares?', o: ['Placidus', 'Casas Iguais', 'Signos Inteiros', 'Porfírio'], a: 0, e: 'Placidus depende dos semi-arcos, que deixam de existir quando graus da eclíptica não nascem ou não se põem.', tag: 'casas' }] },
+  ],
+};

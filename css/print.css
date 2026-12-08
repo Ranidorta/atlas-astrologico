@@ -1,0 +1,24 @@
+/* Impressão / Salvar em PDF — apostila do módulo */
+@page { size: A4; margin: 16mm 14mm 18mm; }
+:root, [data-theme="dark"], [data-theme="light"] {
+  --bg: #fff; --paper: #fff; --paper-2: #f7f3ea; --ink: #111; --ink-2: #333; --muted: #555; --line: #cbbf9f;
+  --gold: #7a5d22; --gold-2: #a8843f; --gold-soft: #efe6cf; --navy-2: #1d3156;
+  --c-fire: #a2412b; --c-earth: #56662a; --c-air: #8a6a1c; --c-water: #234b70;
+}
+body { background: #fff !important; color: #111; font-size: 11pt; padding: 0 !important; }
+.topbar, .tabbar, .lesson-nav, .no-print, .btn, .toast, .feedback, .check-row { display: none !important; }
+.print-only { display: block !important; }
+main { max-width: none; padding: 0; }
+.card, figure.diagram, .q-card { box-shadow: none !important; }
+figure.diagram, table, .fiche div, .def, .note, .summary-box, .symbolic { break-inside: avoid; page-break-inside: avoid; }
+figure.diagram svg { max-height: 95mm; }
+h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+.print-lesson { break-before: page; page-break-before: always; }
+.print-lesson:first-of-type { break-before: auto; page-break-before: auto; }
+.summary-box { background: #f7f3ea !important; color: #111 !important; border: 1px solid #cbbf9f; }
+.summary-box h2 { color: #7a5d22 !important; }
+.print-cover { text-align: center; padding-top: 50mm; break-after: page; page-break-after: always; }
+.print-cover h1 { font-size: 28pt; letter-spacing: .15em; }
+.print-exercise { border: 1px solid #cbbf9f; border-radius: 8px; padding: 6pt 10pt; margin: 6pt 0; break-inside: avoid; }
+.print-answers { break-before: page; page-break-before: always; font-size: 10pt; }
+a { color: #111; text-decoration: none; }
