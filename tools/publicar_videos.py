@@ -15,7 +15,7 @@ BUILD = ROOT / "videos" / "build"
 OUT = ROOT / "media" / "videos"
 MAPA = {"v01": "m1", "v02": "m1", "v03": "m2", "v04": "m3", "v05": "m4", "v06": "m5", "v07": "m6",
         "v08": "m7", "v09": "m7", "v10": "m8", "v11": "m9", "v12": "m10", "v13": "m11", "v14": "m12",
-        "v15": "m6", "v16": "m7"}
+        "v15": "m6", "v16": "m7", "v17": "m8", "v18": "m9"}
 
 OUT.mkdir(parents=True, exist_ok=True)
 lista = []

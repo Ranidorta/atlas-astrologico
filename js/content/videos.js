@@ -127,6 +127,22 @@ export const VIDEOS = [
   "arquivo": "media/videos/v16.mp4",
   "capa": "media/videos/v16.jpg",
   "duracao": "2min18"
+ },
+ {
+  "id": "v17",
+  "modulo": "m8",
+  "titulo": "Parte 2 · Aspectos: orbes e movimento",
+  "arquivo": "media/videos/v17.mp4",
+  "capa": "media/videos/v17.jpg",
+  "duracao": "2min00"
+ },
+ {
+  "id": "v18",
+  "modulo": "m9",
+  "titulo": "Parte 2 · A corrente dos regentes",
+  "arquivo": "media/videos/v18.mp4",
+  "capa": "media/videos/v18.jpg",
+  "duracao": "1min52"
  }
 ];
 export const videosDo = (mid) => VIDEOS.filter(v => v.modulo === mid);

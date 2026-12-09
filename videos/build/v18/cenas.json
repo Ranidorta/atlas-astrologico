@@ -1,0 +1,12 @@
+{"titulo":"Parte 2 · A corrente dos regentes","faixa":"ASTROLOGIA · MÓDULO 9 · PARTE 2","voz":"pt-BR-ThalitaMultilingualNeural","velocidade":"-6%","cenas":[
+{"id":"abertura","visual":"abertura","destaque":["corrente"],"fala":"Na primeira aula, vimos que cada signo tem um dono. Agora vamos seguir os donos, um atrás do outro, como uma corrente."},
+{"id":"pergunta","visual":"pergunta","destaque":["signo","dono","dispositor"],"fala":"Pegue um planeta e pergunte: em que signo ele está? Quem é o dono desse signo? Esse dono é o dispositor."},
+{"id":"cadeia","visual":"cadeia","destaque":["mesma","cadeia"],"fala":"Agora faça a mesma pergunta para o dispositor, e depois para o dispositor dele. Isso forma uma cadeia de regência."},
+{"id":"exemplo","visual":"exemplo","destaque":["Vênus","Sol","Marte","casa"],"fala":"Um exemplo: Vênus em Leão aponta para o Sol. O Sol em Áries aponta para Marte. E Marte em Áries está em casa: a corrente para ali."},
+{"id":"final","visual":"final","destaque":["final","chefe"],"fala":"Um planeta no próprio domicílio é o fim da linha. Se todos os caminhos chegam nele, ele é o dispositor final, o chefe do mapa."},
+{"id":"dois","visual":"dois","destaque":["dois","centros"],"fala":"Às vezes não há um chefe só. Dois planetas em domicílio formam duas cadeias, e o mapa tem dois centros."},
+{"id":"circulo","visual":"circulo","destaque":["mútua","círculo"],"fala":"Ou então dois planetas estão um na casa do outro, em recepção mútua, e a corrente gira em círculo entre os dois."},
+{"id":"forte","visual":"forte","destaque":["Ascendente","forte"],"fala":"Agora, o regente do Ascendente. Para saber se ele está forte, olhe em que signo e em que casa ele está, se está perto de um ângulo e com quem conversa."},
+{"id":"rumo","visual":"rumo","destaque":["carreira","parcerias"],"fala":"A casa do regente do Ascendente mostra para onde a pessoa leva a vida. Na casa dez, ela se volta para a carreira; na casa sete, para as parcerias."},
+{"id":"moderna","visual":"moderna","destaque":["Plutão","Urano","Netuno","tradicionais"],"fala":"Um detalhe: na astrologia moderna, Escorpião também tem Plutão, Aquário tem Urano e Peixes tem Netuno, e com eles as cadeias mudam. Neste curso, usamos primeiro os regentes tradicionais."},
+{"id":"resumo","visual":"resumo","destaque":["dono","casa","rumo"],"fala":"Vamos recordar: siga o dono de cada planeta; a corrente para no planeta que está em casa; e o regente do Ascendente mostra o rumo da vida. Agora faça o exercício da aula. Até a próxima!"}]}
