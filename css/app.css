@@ -292,3 +292,11 @@ svg.illus.wide { max-width: 640px; }
 @keyframes flipin { from { transform: scale(.96); opacity: .6; } to { transform: none; opacity: 1; } }
 .q-svg svg.illus { max-height: 280px; max-width: 280px; }
 @media print { .memory { break-inside: avoid; } .memory-art svg.illus { max-width: 220px; } .memory-art svg.illus.wide { max-width: 480px; } .pic-grid { grid-template-columns: repeat(6, 1fr); } }
+
+/* ---- vídeos ---- */
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: .8rem; }
+.video-card { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b1530; }
+.video-card figcaption { padding: .6rem .8rem; display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
+.video-card small { color: var(--muted); white-space: nowrap; }
+.video-banner .vb-play { display: grid; place-items: center; width: 64px; height: 64px; flex: none; border-radius: 50%; background: var(--gold); color: #fff; font-size: 28px; }

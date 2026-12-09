@@ -17,6 +17,7 @@ const routes = [
   [/^#\/pratica$/, () => V.practice(), 'aprendizado'],
   [/^#\/revisao$/, () => V.review(), 'aprendizado'],
   [/^#\/cartoes(?:\/(\w+))?$/, (d) => V.cards(d), 'home'],
+  [/^#\/videos$/, () => V.videos(), 'home'],
   [/^#\/laboratorios$/, () => V.labs(), 'laboratorios'],
   [/^#\/lab\/(\w+)$/, (k) => V.labView(k), 'laboratorios'],
   [/^#\/glossario(?:\/(.*))?$/, (q) => V.glossary(q ? decodeURIComponent(q) : ''), 'glossario'],

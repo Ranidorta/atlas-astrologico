@@ -1,0 +1,8 @@
+{"titulo":"Os planetas","faixa":"ASTROLOGIA · MÓDULO 5","voz":"pt-BR-ThalitaMultilingualNeural","velocidade":"-6%","cenas":[
+{"id":"abertura","visual":"abertura","destaque":["atores"],"fala":"Lembra do teatro do mapa? Os planetas são os atores. Cada um representa uma parte de nós. Vamos conhecer os dez."},
+{"id":"luzes","visual":"luzes","destaque":["Sol","Lua"],"fala":"O Sol é o centro, quem você é, a sua luz. A Lua são as emoções, o lado que precisa de carinho e de segurança."},
+{"id":"pessoais","visual":"pessoais","destaque":["Mercúrio","Vênus","Marte"],"fala":"Mercúrio é a mente e a comunicação. Vênus é o amor, a beleza e o prazer. Marte é a ação, a coragem e a força para lutar."},
+{"id":"sociais","visual":"sociais","destaque":["Júpiter","Saturno"],"fala":"Júpiter é o planeta que expande, traz fé e otimismo. Saturno é o professor sério: limites, responsabilidade e paciência."},
+{"id":"lentos","visual":"lentos","destaque":["Urano","Netuno","Plutão"],"fala":"Urano traz mudanças e surpresas. Netuno traz sonhos e inspiração. E Plutão fala de transformação profunda."},
+{"id":"velocidade","visual":"velocidade","destaque":["rápidos","lentos"],"fala":"Os planetas perto do Sol andam rápido e falam da nossa vida pessoal. Os mais distantes andam devagar e falam de gerações inteiras."},
+{"id":"resumo","visual":"resumo","destaque":["ator","papel"],"fala":"Vamos recordar: cada planeta é um ator com seu papel. Sol, quem você é. Lua, o que você sente. Agora faça o exercício da aula. Até a próxima!"}]}

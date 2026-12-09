@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 
+# vídeos: só as fontes (roteiros, cenas, scripts); os arquivos pesados de trabalho ficam fora
+videos/build/v*/audio/
+videos/build/v*/*.wav
+videos/build/v*/*.png
+videos/build/v*/*.jpg
+videos/build/v*/video.mp4
+videos/build/*.jpg

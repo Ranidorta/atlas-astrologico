@@ -1,0 +1,11 @@
+{"titulo":"Elementos e modalidades","faixa":"ASTROLOGIA · MÓDULO 4","voz":"pt-BR-ThalitaMultilingualNeural","velocidade":"-6%","cenas":[
+{"id":"abertura","visual":"abertura","destaque":["famílias"],"fala":"Os doze signos se organizam em famílias. Hoje vamos conhecer duas: os quatro elementos e as três modalidades."},
+{"id":"fogo","visual":"fogo","destaque":["fogo","entusiasmo"],"fala":"O fogo é Áries, Leão e Sagitário. Fogo é entusiasmo, ação, vontade de fazer acontecer."},
+{"id":"terra","visual":"terra","destaque":["terra","prático"],"fala":"A terra é Touro, Virgem e Capricórnio. Terra é o lado prático: o corpo, o trabalho, o pé no chão."},
+{"id":"ar","visual":"ar","destaque":["ar","ideias"],"fala":"O ar é Gêmeos, Libra e Aquário. Ar são as ideias, a conversa, a troca com as pessoas."},
+{"id":"agua","visual":"agua","destaque":["água","sentimentos"],"fala":"E a água é Câncer, Escorpião e Peixes. Água são os sentimentos, a intuição, o cuidado."},
+{"id":"modos","visual":"modos","destaque":["começar","manter","adaptar"],"fala":"Agora as modalidades. Elas dizem como o signo age: uns gostam de começar, outros de manter, e outros de se adaptar."},
+{"id":"cardinal","visual":"cardinal","destaque":["cardinais","estações"],"fala":"Os signos cardinais começam as coisas: Áries, Câncer, Libra e Capricórnio. Repare: cada um abre uma estação do ano."},
+{"id":"fixo","visual":"fixo","destaque":["fixos","firmes"],"fala":"Os signos fixos mantêm: Touro, Leão, Escorpião e Aquário. São firmes e persistentes, ficam no meio da estação."},
+{"id":"mutavel","visual":"mutavel","destaque":["mutáveis","adaptam"],"fala":"E os signos mutáveis se adaptam: Gêmeos, Virgem, Sagitário e Peixes. Eles fecham a estação e preparam a mudança."},
+{"id":"resumo","visual":"resumo","destaque":["Áries","fogo","cardinal"],"fala":"Juntando tudo: Áries é fogo cardinal. Quer dizer: começa as coisas com entusiasmo. Agora faça o exercício da aula. Até a próxima!"}]}

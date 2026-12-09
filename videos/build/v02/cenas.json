@@ -1,0 +1,24 @@
+{
+  "titulo": "Por que os planetas parecem andar para trás",
+  "faixa": "ASTROLOGIA · MÓDULO 1",
+  "voz": "pt-BR-ThalitaMultilingualNeural",
+  "velocidade": "-6%",
+  "cenas": [
+    { "id": "abertura", "visual": "abertura", "destaque": ["Mercúrio", "retrógrado", "simples"],
+      "fala": "Você já ouviu alguém dizer: Mercúrio está retrógrado? Hoje você vai entender o que isso quer dizer. E vai ver que é bem mais simples do que parece." },
+    { "id": "direto", "visual": "direto", "destaque": ["mesmo", "sentido", "Áries", "Touro", "direto"],
+      "fala": "Os planetas andam pelo zodíaco sempre no mesmo sentido, de signo em signo. De Áries para Touro, de Touro para Gêmeos. Esse é o movimento direto." },
+    { "id": "recua", "visual": "recua", "destaque": ["parar", "trás", "retrogradação"],
+      "fala": "Mas, de vez em quando, olhando daqui da Terra, um planeta parece parar no céu, e depois andar para trás. Isso se chama retrogradação." },
+    { "id": "carros", "visual": "carros", "som": "whoosh", "destaque": ["carro", "rápido", "caminhão", "trás", "frente"],
+      "fala": "Imagine que você está num carro rápido, na estrada, e vai ultrapassar um caminhão mais lento. Na hora em que você passa por ele, o caminhão parece ir para trás. Mas ele continua andando para a frente!" },
+    { "id": "orbitas", "visual": "orbitas", "destaque": ["Terra", "Sol", "Marte", "recuar"],
+      "fala": "Com os planetas é igual. A Terra também está andando em volta do Sol. Quando a Terra passa por um planeta mais lento, como Marte, ele parece recuar no céu." },
+    { "id": "ilusao", "visual": "ilusao", "destaque": ["ilusão", "verdade", "vista"],
+      "fala": "Então, a retrogradação é uma ilusão: o planeta não anda para trás de verdade. É só o nosso ponto de vista, aqui da Terra." },
+    { "id": "quem", "visual": "quem", "destaque": ["Sol", "Lua", "nunca", "Mercúrio", "três"],
+      "fala": "O Sol e a Lua nunca ficam retrógrados. Já Mercúrio fica retrógrado cerca de três vezes por ano, por umas três semanas de cada vez." },
+    { "id": "resumo", "visual": "resumo", "destaque": ["parece", "Terra", "caminhão", "exercício"],
+      "fala": "Vamos recordar: o planeta só parece andar para trás, porque a Terra está passando por ele, como o caminhão na estrada. Agora faça o exercício da aula. Até a próxima!" }
+  ]
+}

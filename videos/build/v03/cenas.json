@@ -1,0 +1,9 @@
+{"titulo":"O círculo de 360° e os signos opostos","faixa":"ASTROLOGIA · MÓDULO 2","voz":"pt-BR-ThalitaMultilingualNeural","velocidade":"-6%","cenas":[
+{"id":"abertura","visual":"abertura","destaque":["pizza"],"fala":"Hoje vamos ver o zodíaco como uma pizza redonda, cortada em doze fatias iguais."},
+{"id":"circulo","visual":"circulo","destaque":["360","graus"],"fala":"Todo círculo tem trezentos e sessenta graus. Se dividimos o círculo em doze partes iguais, cada fatia fica com trinta graus."},
+{"id":"fatias","visual":"fatias","destaque":["Áries","Touro","Gêmeos"],"fala":"Cada fatia é um signo. Áries começa no zero grau. Touro começa no trinta. Gêmeos no sessenta. E assim por diante, até Peixes, que fecha a volta."},
+{"id":"grau","visual":"grau","destaque":["15","Touro"],"fala":"Por isso, quando alguém diz: o Sol está a quinze graus de Touro, quer dizer: bem no meio da fatia de Touro."},
+{"id":"gangorra","visual":"gangorra","destaque":["opostos","gangorra"],"fala":"Agora olhe para o outro lado da pizza. Cada signo tem um signo oposto, a cento e oitenta graus. Eles funcionam como uma gangorra: os dois lados se equilibram."},
+{"id":"pares","visual":"pares","destaque":["Libra","Escorpião","Sagitário"],"fala":"Áries fica de frente para Libra. Touro, de frente para Escorpião. Gêmeos, de frente para Sagitário. E os outros pares seguem o mesmo jeito."},
+{"id":"equilibrio","visual":"equilibrio","destaque":["eu","nós"],"fala":"Áries fala do eu, e Libra fala do nós. Um precisa do outro. Por isso dizemos que os signos opostos se completam."},
+{"id":"resumo","visual":"resumo","destaque":["30","oposto"],"fala":"Vamos recordar: o círculo tem trezentos e sessenta graus, cada signo tem trinta, e cada signo tem um oposto, do outro lado da gangorra. Agora faça o exercício da aula. Até a próxima!"}]}

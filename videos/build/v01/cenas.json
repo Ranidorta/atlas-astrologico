@@ -1,0 +1,28 @@
+{
+  "titulo": "O mapa natal é um teatro",
+  "faixa": "ASTROLOGIA · MÓDULO 1",
+  "voz": "pt-BR-ThalitaMultilingualNeural",
+  "velocidade": "-6%",
+  "cenas": [
+    { "id": "abertura", "visual": "roda", "destaque": ["mapa", "natal", "fácil"],
+      "fala": "Olá! Hoje você vai aprender a coisa mais importante do curso: o que é um mapa natal. E vou te mostrar um jeito muito fácil de lembrar." },
+    { "id": "foto", "visual": "foto", "som": "clique", "destaque": ["fotografia", "céu", "lugar"],
+      "fala": "O mapa natal é como uma fotografia do céu no momento em que você nasceu. Ele mostra onde estavam o Sol, a Lua e os planetas naquele instante, vistos do lugar onde você nasceu." },
+    { "id": "dados", "visual": "dados", "destaque": ["data", "hora", "lugar", "virado", "exata"],
+      "fala": "Para fazer essa foto, precisamos de três coisas: a data, a hora e o lugar do nascimento. A data mostra onde estavam os planetas. A hora e o lugar mostram como o céu estava virado naquele momento. Por isso a hora precisa ser a mais exata possível: poucos minutos já mudam o mapa." },
+    { "id": "cortinas", "visual": "cortinas", "som": "whoosh", "destaque": ["teatro"],
+      "fala": "Agora, o truque para nunca mais esquecer: imagine que o mapa é uma peça de teatro." },
+    { "id": "ator", "visual": "ator", "rotulo": "PLANETA = ATOR", "destaque": ["planetas", "atores", "quê"],
+      "fala": "Os planetas são os atores. Cada um tem o seu papel. O Sol é quem você é por dentro, a Lua são as suas emoções, e Vênus é o amor. O planeta responde à pergunta: o quê?" },
+    { "id": "roupa", "visual": "roupa", "rotulo": "SIGNO = ROUPA", "destaque": ["signos", "roupas", "Leão", "Câncer", "como"],
+      "fala": "Os signos são as roupas que os atores vestem. A mesma Vênus, vestida de Leão, ama com brilho e alegria. Vestida de Câncer, ama com cuidado e carinho. O signo responde: como?" },
+    { "id": "cenario", "visual": "cenario", "rotulo": "CASA = CENÁRIO", "destaque": ["casas", "cenários", "doze", "onde"],
+      "fala": "As casas são os cenários: os lugares da vida onde a cena acontece. O lar, o trabalho, o casamento, os amigos. São doze cenários. A casa responde: onde?" },
+    { "id": "conversa", "visual": "conversa", "rotulo": "ASPECTO = CONVERSA", "destaque": ["aspectos", "conversas", "quem"],
+      "fala": "E os aspectos são as conversas entre os atores. Às vezes eles se entendem bem, às vezes discutem. O aspecto responde: com quem, e de que jeito." },
+    { "id": "juntando", "visual": "juntando", "destaque": ["Vênus", "Leão", "casa", "amor", "brilho", "família"],
+      "fala": "Então, quando alguém diz: Vênus em Leão na casa quatro, você já sabe ler. O amor, que é o ator, com brilho, que é a roupa, dentro de casa, com a família, que é o cenário." },
+    { "id": "resumo", "visual": "resumo", "destaque": ["planeta", "signo", "casa", "aspecto", "exercício"],
+      "fala": "Vamos repetir juntas: planeta é o ator, signo é a roupa, casa é o cenário, e aspecto é a conversa. Agora faça o exercício da aula. Até a próxima!" }
+  ]
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Cena</title>
+<link rel="stylesheet" href="../../css/app.css">
+<style>
+  :root { --bg: #0a1424; --paper: #111f37; --paper-2: #162845; --ink: #fbf3df; --ink-2: #d8cfb8; --muted: #8b93a8; --gold: #cfab62; --gold-2: #e0c381; --gold-soft: #2b3650;
+    --line: #2a3b5c; --ok: #6fc293; --bad: #e88a80; --c-fire: #e0785e; --c-earth: #a9b86a; --c-air: #e1c15e; --c-water: #6fa6d8; --navy: #07101f;
+    --serif: Georgia, serif; --sans: "Segoe UI", sans-serif; --glyph: "Segoe UI Symbol", sans-serif; }
+  html, body { margin: 0; padding: 0 !important; width: 1920px; height: 1080px; overflow: hidden; background: #0a1424; }
+  #tela { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Segoe UI", Arial, sans-serif; }
+  #fundo { position: absolute; inset: 0; background: radial-gradient(ellipse at 62% 42%, #1f3765 0%, #0f1c33 45%, #070e1c 100%); }
+  #raios { position: absolute; left: 50%; top: 42%; width: 3200px; height: 3200px; margin: -1600px 0 0 -1600px; opacity: .08;
+    background: repeating-conic-gradient(from 0deg, #e0c381 0deg 6deg, transparent 6deg 18deg);
+    -webkit-mask: radial-gradient(circle, #000 8%, transparent 60%); mask: radial-gradient(circle, #000 8%, transparent 60%); }
+  #estrelas { position: absolute; inset: 0; }
+  .estrela { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff6d8; }
+  #faixa { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); border: 2px solid #c9a45c; border-radius: 99px; padding: 10px 34px;
+    color: #e0c381; font: 600 26px/1 "Segoe UI", sans-serif; letter-spacing: .32em; white-space: nowrap; }
+  #rodape { position: absolute; bottom: 30px; left: 0; right: 0; text-align: center; color: #c9a45c; font: 600 30px Georgia, serif; letter-spacing: .25em; }
+  #palco { position: absolute; left: 640px; top: 130px; width: 1200px; height: 640px; }
+  .item { position: absolute; transform-origin: 50% 50%; }
+  .item svg { width: 100%; height: auto; display: block; }
+  .placa { position: absolute; background: #e8d3a0; color: #1a2740; border: 4px solid #2a1d10; border-radius: 14px; padding: 12px 30px;
+    font: 800 44px Georgia, serif; white-space: nowrap; box-shadow: 0 8px 0 rgba(0,0,0,.35); transform-origin: 50% 50%; }
+  .cartao { position: absolute; width: 300px; height: 300px; background: #fbf3df; border: 5px solid #2a1d10; border-radius: 26px; box-shadow: 0 10px 0 rgba(0,0,0,.35);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font: 800 46px Georgia, serif; color: #1a2740; transform-origin: 50% 50%; }
+  .cartao svg { width: 160px; height: 160px; }
+  .sub { position: absolute; font: 700 38px "Segoe UI", sans-serif; color: #fbf3df; text-align: center; transform-origin: 50% 50%; white-space: nowrap; }
+  #legenda { position: absolute; left: 640px; width: 1200px; top: 820px; text-align: center; font: 900 66px/1.15 "Segoe UI Black", "Segoe UI", Arial, sans-serif;
+    color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 0 18px rgba(0,0,0,.6); }
+  #legenda .ouro { color: #e9c46a; }
+  #legenda span { display: inline-block; margin: 0 .16em; }
+  #prof { position: absolute; left: 40px; top: 430px; width: 560px; height: 620px; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style></head>
+<body><div id="tela">
+  <div id="fundo"></div><div id="raios"></div><div id="estrelas"></div>
+  <div id="faixa"></div>
+  <div id="palco"></div>
+  <div id="prof"></div>
+  <div id="legenda"></div>
+  <div id="rodape">ATLAS ASTROLÓGICO</div>
+  <div id="flash"></div>
+</div>
+<script type="module">
+import * as I from '../../js/diagrams/illus.js';
+import { zodiacWheel } from '../../js/diagrams/svg.js';
+
+const V = new URLSearchParams(location.search).get('v') || 'v01';
+const CFG = await (await fetch(`${V}/cenas.json`)).json();
+const TEMPOS = await (await fetch(`${V}/tempos.json`)).json();
+document.getElementById('faixa').textContent = CFG.faixa;
+
+// ---------------------------------------------------------------- linha do tempo
+const LEAD = 0.7, GAP = 0.6, TAIL = 1.6;
+let acc = LEAD; const CENAS = CFG.cenas.map((c, i) => { const T = TEMPOS[i]; const s = { ...c, start: acc, dur: T.dur, palavras: T.palavras.map(p => ({ ...p, t: p.t + acc })) }; acc += T.dur + GAP; return s; });
+const TOTAL = acc - GAP + TAIL;
+const norm = (w) => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+function wt(cena, palavra, n = 1) { const c = CENAS.find(x => x.id === cena); let k = 0; for (const p of c.palavras) if (norm(p.w) === norm(palavra) && ++k === n) return p.t; return c.start; }
+const EVENTOS = []; // [tempo, som]
+const ev = (t, som) => { EVENTOS.push([+t.toFixed(3), som]); return t; };
+
+// ---------------------------------------------------------------- utilidades
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeBack = (x) => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const ease = (x) => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const pop = (t, t0, d = .4) => t < t0 ? 0 : easeBack((t - t0) / d);
+const fade = (t, t0, d = .35) => ease((t - t0) / d);
+const css = (el, o) => Object.assign(el.style, o);
+
+// estrelas fixas (sorteio determinístico)
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const STARS = Array.from({ length: 90 }, () => ({ x: rnd() * 1920, y: rnd() * 1080, s: 2 + rnd() * 3, f: .5 + rnd() * 2, ph: rnd() * 6 }));
+const estrelasEl = document.getElementById('estrelas');
+estrelasEl.innerHTML = STARS.map(s => `<i class="estrela" style="left:${s.x}px;top:${s.y}px;width:${s.s}px;height:${s.s}px"></i>`).join('');
+const starEls = [...estrelasEl.children];
+
+// ---------------------------------------------------------------- a Professora (personagem original do Atlas)
+const SKIN = '#f1c9a5', INK = '#2a1d10';
+function professora(t) {
+  // fala: abertura da boca a partir das palavras sendo ditas
+  let boca = 0, falando = false;
+  for (const c of CENAS) for (const p of c.palavras) if (t >= p.t && t < p.t + p.d) { falando = true; const sil = Math.max(1, Math.round(p.w.length / 3)); boca = Math.abs(Math.sin((t - p.t) / p.d * Math.PI * sil)); }
+  const piscar = ((t % 4.3) < 0.12) ? 0.1 : 1;
+  const resp = Math.sin(t * 2.2) * 4;
+  const braco = -38 + (falando ? Math.sin(t * 3.1) * 6 : 0) + Math.sin(t * .9) * 3;
+  const cab = Math.sin(t * 1.3) * 2 + (falando ? Math.sin(t * 4.2) * 1.5 : 0);
+  const bocaSvg = boca > .12
+    ? `<ellipse cx="200" cy="236" rx="${15 + boca * 3}" ry="${4 + boca * 13}" fill="#7a2230" stroke="${INK}" stroke-width="3"/><ellipse cx="200" cy="${240 + boca * 7}" rx="${8 + boca * 2}" ry="${2 + boca * 4}" fill="#e77b86"/>`
+    : `<path d="M182 232 Q200 246 218 232" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 560 620" width="560" height="620" overflow="visible" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(0 ${resp})">
+    <!-- braço com a varinha -->
+    <g transform="rotate(${braco} 268 360)"><path d="M268 360 L392 360" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="M268 360 L392 360" stroke="#24467a" stroke-width="22" stroke-linecap="round"/>
+      <circle cx="398" cy="360" r="15" fill="${SKIN}" stroke="${INK}" stroke-width="3"/><path d="M404 356 L520 356" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M404 356 L520 356" stroke="#d9b866" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="532,356 522,346 518,333 530,340 542,336 538,349 548,360 535,362 530,375 526,362 514,360 524,352" fill="#ffd84d" stroke="${INK}" stroke-width="2.5"/></g>
+    <!-- corpo / vestido -->
+    <path d="M130 330 Q200 300 270 330 L300 560 Q200 585 100 560 Z" fill="#24467a" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M168 318 L200 372 L232 318" fill="#fbf3df" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="200,392 207,406 222,408 211,418 214,433 200,425 186,433 189,418 178,408 193,406" fill="#e2bd62" stroke="${INK}" stroke-width="2.5"/>
+    <path d="M134 340 Q104 420 124 470" fill="none" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="M134 340 Q104 420 124 470" fill="none" stroke="#24467a" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="126" cy="478" r="15" fill="${SKIN}" stroke="${INK}" stroke-width="3"/>
+    <rect x="150" y="560" width="34" height="46" rx="10" fill="#7a2230" stroke="${INK}" stroke-width="4"/><rect x="216" y="560" width="34" height="46" rx="10" fill="#7a2230" stroke="${INK}" stroke-width="4"/>
+    <!-- cabeça -->
+    <g transform="rotate(${cab} 200 300)">
+      <path d="M100 200 Q92 90 200 82 Q308 90 300 200 Q312 280 270 310 L130 310 Q88 280 100 200 Z" fill="#8a4b2a" stroke="${INK}" stroke-width="5"/>
+      <rect x="182" y="270" width="36" height="44" fill="${SKIN}" stroke="${INK}" stroke-width="4"/>
+      <ellipse cx="124" cy="200" rx="14" ry="20" fill="${SKIN}" stroke="${INK}" stroke-width="4"/><ellipse cx="276" cy="200" rx="14" ry="20" fill="${SKIN}" stroke="${INK}" stroke-width="4"/>
+      <circle cx="124" cy="222" r="6" fill="#e2bd62" stroke="${INK}" stroke-width="2"/><circle cx="276" cy="222" r="6" fill="#e2bd62" stroke="${INK}" stroke-width="2"/>
+      <ellipse cx="200" cy="196" rx="76" ry="84" fill="${SKIN}" stroke="${INK}" stroke-width="5"/>
+      <path d="M124 176 Q130 104 200 104 Q262 104 278 168 Q250 132 214 140 Q196 118 168 136 Q140 140 124 176 Z" fill="#8a4b2a" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="160" cy="226" r="13" fill="#f19aa0" opacity=".55"/><circle cx="240" cy="226" r="13" fill="#f19aa0" opacity=".55"/>
+      <g transform="translate(0 196) scale(1 ${piscar}) translate(0 -196)"><ellipse cx="170" cy="196" rx="9" ry="12" fill="${INK}"/><ellipse cx="230" cy="196" rx="9" ry="12" fill="${INK}"/><circle cx="173" cy="191" r="3.5" fill="#fff"/><circle cx="233" cy="191" r="3.5" fill="#fff"/></g>
+      <circle cx="170" cy="196" r="24" fill="none" stroke="#c9a45c" stroke-width="4.5"/><circle cx="230" cy="196" r="24" fill="none" stroke="#c9a45c" stroke-width="4.5"/><path d="M194 194 Q200 188 206 194" fill="none" stroke="#c9a45c" stroke-width="4.5"/>
+      <path d="M150 164 Q170 154 188 162 M212 162 Q230 154 250 164" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M198 206 Q192 220 202 222" fill="none" stroke="#c48a62" stroke-width="3.5" stroke-linecap="round"/>
+      ${bocaSvg}
+    </g>
+  </g></svg>`;
+}
+
+// ---------------------------------------------------------------- ícones simples desenhados aqui
+const svgCal = `<svg viewBox="0 0 100 100"><rect x="12" y="20" width="76" height="68" rx="10" fill="#fff" stroke="${INK}" stroke-width="5"/><rect x="12" y="20" width="76" height="20" rx="8" fill="#d0573a" stroke="${INK}" stroke-width="5"/><path d="M30 12 L30 28 M70 12 L70 28" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><text x="50" y="78" text-anchor="middle" font-size="34" font-weight="800" font-family="Georgia">12</text></svg>`;
+const svgRelogio = (a) => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M50 50 L${50 + 22 * Math.sin(a / 12)} ${50 - 22 * Math.cos(a / 12)}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M50 50 L${50 + 32 * Math.sin(a)} ${50 - 32 * Math.cos(a)}" stroke="#d0573a" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="${INK}"/></svg>`;
+const svgPino = `<svg viewBox="0 0 100 100"><path d="M50 92 C 30 64 18 50 18 36 A32 32 0 0 1 82 36 C 82 50 70 64 50 92 Z" fill="#d0573a" stroke="${INK}" stroke-width="5"/><circle cx="50" cy="36" r="12" fill="#fff" stroke="${INK}" stroke-width="4"/></svg>`;
+
+// ---------------------------------------------------------------- cenas
+const palco = document.getElementById('palco');
+let cenaAtual = null;
+const ART = {}; // cache de SVGs estáticos
+const art = (k, f) => ART[k] || (ART[k] = f());
+
+function placa(txt, x, y, s) { return `<div class="placa" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${s})">${txt}</div>`; }
+function item(html, x, y, w, s = 1, extra = '') { return `<div class="item" style="left:${x - w / 2}px;top:${y}px;width:${w}px;transform:scale(${s});${extra}">${html}</div>`; }
+function sub(txt, x, y, s) { return `<div class="sub" style="left:${x}px;top:${y}px;transform:translate(-50%,0) scale(${s})">${txt}</div>`; }
+
+const H = { I, zodiacWheel, wt, ev, pop, ease, fade, clamp, item, placa, sub, art, CENAS, svgCal, svgRelogio, svgPino, INK, SKIN };
+const MOD = (await import(`./${V}/desenho.js`)).default(H);
+const DESENHO = MOD.DESENHO; MOD.registrarSons(); const FLASH = MOD.flash || [];
+
+// ---------------------------------------------------------------- legenda (3 palavras por vez, palavra-chave em dourado)
+const legenda = document.getElementById('legenda');
+const BLOCOS = []; CENAS.forEach(c => { const dest = new Set((c.destaque || []).map(norm)); for (let i = 0; i < c.palavras.length; i += 3) { const g = c.palavras.slice(i, i + 3); BLOCOS.push({ t0: g[0].t, t1: (c.palavras[i + 3]?.t) ?? (g[g.length - 1].t + g[g.length - 1].d + .25), words: g.map(p => ({ w: p.w, ouro: dest.has(norm(p.w)) })) }); } });
+function legendaEm(t) { const b = BLOCOS.find(b => t >= b.t0 && t < b.t1); if (!b) return ''; const s = .9 + .1 * ease((t - b.t0) / .15); return `<div style="transform:scale(${s})">${b.words.map(x => `<span class="${x.ouro ? 'ouro' : ''}">${x.w}</span>`).join('')}</div>`; }
+
+// ---------------------------------------------------------------- render(t)
+const raios = document.getElementById('raios'), prof = document.getElementById('prof'), flash = document.getElementById('flash');
+window.render = (t) => {
+  raios.style.transform = `rotate(${t * 3}deg)`;
+  starEls.forEach((el, i) => { const s = STARS[i]; el.style.opacity = (.35 + .65 * (.5 + .5 * Math.sin(t * s.f + s.ph))).toFixed(2); });
+  prof.innerHTML = professora(t);
+  let idx = CENAS.findIndex((c, i) => t < (CENAS[i + 1]?.start ?? 1e9) - .3); if (idx < 0) idx = CENAS.length - 1;
+  const c = CENAS[idx]; const fadeOut = idx < CENAS.length - 1 ? clamp(((CENAS[idx + 1].start - .3) - t) / .3) : 1 - clamp((t - (TOTAL - .8)) / .8);
+  palco.innerHTML = DESENHO[c.visual](t, c); palco.style.opacity = fadeOut.toFixed(3);
+  legenda.innerHTML = legendaEm(t);
+  let fo = 0; for (const tf of FLASH) if (t >= tf && t < tf + .5) fo = (1 - (t - tf) / .5) * .85; flash.style.opacity = fo;
+};
+window.INFO = { total: TOTAL, eventos: EVENTOS, cenas: CENAS.map(c => ({ id: c.id, start: c.start })) };
+window.PRONTO = true;
+render(0);
+</script></body></html>

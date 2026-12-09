@@ -1,0 +1,8 @@
+{"titulo":"As 12 casas","faixa":"ASTROLOGIA · MÓDULO 7","voz":"pt-BR-ThalitaMultilingualNeural","velocidade":"-6%","cenas":[
+{"id":"abertura","visual":"abertura","destaque":["cenário","casas"],"fala":"Os planetas são os atores, e os signos são as roupas. E as casas? As casas são o cenário: os lugares da vida onde a história acontece."},
+{"id":"c1","visual":"c1","destaque":["primeira","segunda","terceira"],"fala":"A primeira casa é você mesmo. A segunda, o dinheiro e o que você valoriza. A terceira, os irmãos, os vizinhos e a conversa do dia a dia."},
+{"id":"c2","visual":"c2","destaque":["quarta","quinta","sexta"],"fala":"A quarta casa é o lar e a família. A quinta, os filhos, o romance e a diversão. A sexta, o trabalho do dia a dia e a saúde."},
+{"id":"c3","visual":"c3","destaque":["sétima","oitava","nona"],"fala":"A sétima casa é o casamento e as parcerias. A oitava, as heranças, as crises e as transformações. A nona, as viagens, os estudos e a fé."},
+{"id":"c4","visual":"c4","destaque":["décima","décima primeira","décima segunda"],"fala":"A décima casa é a carreira e o sucesso. A décima primeira, os amigos e os sonhos. E a décima segunda, o mundo interior, o descanso e a espiritualidade."},
+{"id":"ordem","visual":"ordem","destaque":["Ascendente","relógio"],"fala":"As casas começam no Ascendente e seguem no sentido contrário ao do relógio, da primeira até a décima segunda."},
+{"id":"resumo","visual":"resumo","destaque":["ator","roupa","lugar"],"fala":"Vamos recordar: o planeta é o ator, o signo é a roupa, e a casa é o lugar da vida onde a cena acontece. Agora faça o exercício da aula. Até a próxima!"}]}

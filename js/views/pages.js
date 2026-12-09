@@ -11,6 +11,7 @@ import { pictureFor } from '../content/pictures.js';
 import { signArt, planetArt, elementArt, modalityArt, houseArt, aspectArt, signHook, planetHook, elementHook, modalityHook, aspectHook, HOUSE_WORDS } from '../diagrams/illus.js';
 import { SIGNS, PLANETS, ASPECTS, ELEMENTS, MODALITIES } from '../data/astro.js';
 import { runQuiz } from './quiz.js';
+import { VIDEOS, videosDo } from '../content/videos.js';
 import { esc, figure, shuffle, toast, download, $ } from '../core/util.js';
 import * as store from '../core/store.js';
 
@@ -49,6 +50,7 @@ export function home() {
       <div class="card stat"><b>🔥 ${store.currentStreak()}</b><span>dias seguidos · meta diária ${Math.min(s.daily.day === store.today() ? s.daily.xp : 0, s.daily.goal)}/${s.daily.goal} XP</span></div>
       <a class="card stat" href="#/revisao" style="text-decoration:none;color:inherit"><b>${due}</b><span>revisões pendentes</span></a>
     </div>
+    <a class="card pics-banner video-banner" href="#/videos"><span class="vb-play">▶</span><span><b>🎬 Vídeos com a Professora</b><small>${VIDEOS.length} aulas em vídeo, com figuras e narração.</small></span></a>
     <a class="card pics-banner" href="#/cartoes">${signArt('leao', false)}${planetArt('sol', false)}${elementArt('agua', false)}<span><b>🖼 Cartões ilustrados</b><small>Aprenda pelas figuras: signos, planetas, elementos, casas e aspectos.</small></span></a>
     <h2>Módulos</h2>${moduleGrid()}
     <div class="grid grid-3" style="margin-top:1.5rem">
@@ -75,6 +77,15 @@ function moduleGrid() {
 export function modules() { app().innerHTML = `<h1>Módulos</h1><p class="lead">Sequência recomendada, do fundamento à interpretação. Você pode estudar em qualquer ordem.</p>${moduleGrid()}`; }
 
 // ----------------------------------------------------------------- Módulo (trilha)
+
+// ----------------------------------------------------------------- Vídeos
+const videoCard = (v) => `<figure class="video-card"><video controls preload="none" playsinline poster="${v.capa}" src="${v.arquivo}"></video><figcaption><b>${v.titulo}</b><small>${v.duracao}</small></figcaption></figure>`;
+export function videos() {
+  const porMod = MODULES.map(m => [m, videosDo(m.id)]).filter(([, l]) => l.length);
+  app().innerHTML = `<h1>🎬 Vídeos com a Professora</h1><p class="lead">Aulas curtas, com figuras e narração. Para assistir, o iPad precisa estar conectado à internet.</p>
+    ${porMod.map(([m, l]) => `<h2><a href="#/m/${m.id}" style="text-decoration:none">Módulo ${m.n} · ${m.title}</a></h2><div class="video-grid">${l.map(videoCard).join('')}</div>`).join('')}`;
+}
+
 export function moduleView(mid) {
   const m = M[mid]; if (!m) return notFound();
   store.startModule(mid);
@@ -86,6 +97,7 @@ export function moduleView(mid) {
     <div class="row"><div class="progress" style="flex:1"><i style="width:${modulePct(m)}%"></i></div><small>${lessonsDone(m)}/${m.lessons.length} aulas · melhor avaliação ${st.best || 0}%</small></div>
     <div class="row" style="margin-top:.8rem"><a class="btn primary" href="#/a/${mid}/${m.lessons[Math.max(0, firstOpen)].id}">▶ ${firstOpen > 0 ? 'Continuar' : 'Começar'}</a>
     <a class="btn" href="#/prova/${mid}">👑 Avaliação final</a><a class="btn" href="#/treino/${mid}">⚡ Treino do módulo</a><a class="btn" href="#/imprimir/${mid}">🖨 Imprimir módulo</a></div></div>
+    ${videosDo(mid).length ? `<div class="card"><b>🎬 Vídeo da aula</b><div class="video-grid">${videosDo(mid).map(videoCard).join('')}</div></div>` : ''}
     <div class="path">${m.lessons.map((l, i) => { const done = store.lessonDone(mid, l.id); const cur = i === firstOpen;
       return `<a class="path-node ${done ? 'done' : ''} ${cur ? 'current' : ''}" href="#/a/${mid}/${l.id}"><span class="path-dot">${done ? '✓' : i + 1}</span><span class="path-label"><b>${l.title}</b><small>${l.lab ? 'Laboratório interativo' : (l.quiz?.length ? `${l.quiz.length} exercício(s)` : 'Leitura')}</small></span></a>`; }).join('')}
       <a class="path-node exam ${st.crown ? 'done' : ''}" href="#/prova/${mid}"><span class="path-dot">👑</span><span class="path-label"><b>Avaliação final</b><small>12 questões · 3 vidas · 80% para a coroa</small></span></a></div>`;
