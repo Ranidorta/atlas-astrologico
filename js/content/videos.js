@@ -111,6 +111,22 @@ export const VIDEOS = [
   "arquivo": "media/videos/v14.mp4",
   "capa": "media/videos/v14.jpg",
   "duracao": "1min00"
+ },
+ {
+  "id": "v15",
+  "modulo": "m6",
+  "titulo": "Parte 2 · Dignidades: além do básico",
+  "arquivo": "media/videos/v15.mp4",
+  "capa": "media/videos/v15.jpg",
+  "duracao": "2min19"
+ },
+ {
+  "id": "v16",
+  "modulo": "m7",
+  "titulo": "Parte 2 · As casas em grupos",
+  "arquivo": "media/videos/v16.mp4",
+  "capa": "media/videos/v16.jpg",
+  "duracao": "2min18"
  }
 ];
 export const videosDo = (mid) => VIDEOS.filter(v => v.modulo === mid);

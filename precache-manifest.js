@@ -1,5 +1,5 @@
 // Arquivo gerado por tools/gerar_cache.py — não edite à mão.
-self.ATLAS_VERSION = '04654074aafb';
+self.ATLAS_VERSION = 'f01e802d394b';
 self.ATLAS_FILES = [
  "./",
  "index.html",
