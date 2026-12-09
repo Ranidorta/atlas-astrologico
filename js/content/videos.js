@@ -79,6 +79,38 @@ export const VIDEOS = [
   "arquivo": "media/videos/v10.mp4",
   "capa": "media/videos/v10.jpg",
   "duracao": "1min16"
+ },
+ {
+  "id": "v11",
+  "modulo": "m9",
+  "titulo": "Cada signo tem um dono",
+  "arquivo": "media/videos/v11.mp4",
+  "capa": "media/videos/v11.jpg",
+  "duracao": "1min19"
+ },
+ {
+  "id": "v12",
+  "modulo": "m10",
+  "titulo": "Desenhos no mapa",
+  "arquivo": "media/videos/v12.mp4",
+  "capa": "media/videos/v12.jpg",
+  "duracao": "1min14"
+ },
+ {
+  "id": "v13",
+  "modulo": "m11",
+  "titulo": "Como ler um mapa, passo a passo",
+  "arquivo": "media/videos/v13.mp4",
+  "capa": "media/videos/v13.jpg",
+  "duracao": "1min05"
+ },
+ {
+  "id": "v14",
+  "modulo": "m12",
+  "titulo": "Juntando tudo",
+  "arquivo": "media/videos/v14.mp4",
+  "capa": "media/videos/v14.jpg",
+  "duracao": "1min00"
  }
 ];
 export const videosDo = (mid) => VIDEOS.filter(v => v.modulo === mid);

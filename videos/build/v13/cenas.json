@@ -1,0 +1,9 @@
+{"titulo":"Como ler um mapa, passo a passo","faixa":"ASTROLOGIA · MÓDULO 11","voz":"pt-BR-ThalitaMultilingualNeural","velocidade":"-6%","cenas":[
+{"id":"abertura","visual":"abertura","destaque":["passo","receita"],"fala":"Agora vamos ler um mapa com calma, passo a passo, como quem segue uma receita."},
+{"id":"dados","visual":"dados","destaque":["dados","hora"],"fala":"Primeiro, confira os dados: data, hora e lugar de nascimento. Sem a hora certa, o Ascendente pode sair errado."},
+{"id":"asc","visual":"asc","destaque":["Ascendente","regente"],"fala":"Depois, olhe o Ascendente e o regente dele. Eles mostram o jeito de ser e o caminho da pessoa."},
+{"id":"luzes","visual":"luzes","destaque":["Sol","Lua"],"fala":"Em seguida, veja o Sol e a Lua: em que signo e em que casa eles estão."},
+{"id":"planetas","visual":"planetas","destaque":["planeta","casa"],"fala":"Depois, olhe cada planeta. Ele está em casa, exaltado, em exílio ou em queda? E em que casa do mapa ele está?"},
+{"id":"aspectos","visual":"aspectos","destaque":["conversas","aspectos"],"fala":"Então, veja as conversas: os aspectos mais fortes e os desenhos que eles formam."},
+{"id":"temas","visual":"temas","destaque":["repete","tema"],"fala":"Por fim, procure o que se repete. Quando o mapa diz a mesma coisa várias vezes, aquele é um tema central."},
+{"id":"resumo","visual":"resumo","destaque":["dados","temas"],"fala":"Vamos recordar: dados, Ascendente, Sol e Lua, planetas, aspectos e temas. Agora faça o exercício da aula. Até a próxima!"}]}

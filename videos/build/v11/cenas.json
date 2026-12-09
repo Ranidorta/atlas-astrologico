@@ -1,0 +1,9 @@
+{"titulo":"Cada signo tem um dono","faixa":"ASTROLOGIA · MÓDULO 9","voz":"pt-BR-ThalitaMultilingualNeural","velocidade":"-6%","cenas":[
+{"id":"abertura","visual":"abertura","destaque":["dono","regente"],"fala":"Cada signo tem um planeta que é o dono dele. Esse dono se chama regente."},
+{"id":"donos","visual":"donos","destaque":["Marte","Vênus","Mercúrio","Lua","Sol","Júpiter","Saturno"],"fala":"Áries e Escorpião são de Marte. Touro e Libra, de Vênus. Gêmeos e Virgem, de Mercúrio. Câncer é da Lua e Leão é do Sol. Sagitário e Peixes são de Júpiter, e Capricórnio e Aquário, de Saturno."},
+{"id":"casa","visual":"casa","destaque":["casa","começo"],"fala":"Cada casa também tem um dono: é o regente do signo que está no começo dela."},
+{"id":"exemplo","visual":"exemplo","destaque":["Sagitário","Júpiter","leva"],"fala":"Se a casa sete começa em Sagitário, quem manda nela é Júpiter. E onde Júpiter estiver, ele leva junto os assuntos da casa sete."},
+{"id":"ascendente","visual":"ascendente","destaque":["Ascendente","caminha"],"fala":"O regente mais importante é o do Ascendente. Ele mostra para onde a vida da pessoa caminha."},
+{"id":"dispositor","visual":"dispositor","destaque":["hóspede","dispositor"],"fala":"Quando um planeta está na casa de outro, ele é hóspede, e o dono da casa é o seu dispositor. Vênus em Leão, por exemplo, é hóspede do Sol."},
+{"id":"recepcao","visual":"recepcao","destaque":["recepção","ajuda"],"fala":"Às vezes, dois planetas estão um na casa do outro, como a Lua em Capricórnio e Saturno em Câncer. Isso é a recepção mútua: um ajuda o outro."},
+{"id":"resumo","visual":"resumo","destaque":["regente","dono","dispositor"],"fala":"Vamos recordar: cada signo tem um regente, cada casa tem um dono, e o planeta hóspede depende do seu dispositor. Agora faça o exercício da aula. Até a próxima!"}]}

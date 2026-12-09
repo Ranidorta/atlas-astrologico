@@ -1,0 +1,9 @@
+{"titulo":"Desenhos no mapa","faixa":"ASTROLOGIA · MÓDULO 10","voz":"pt-BR-ThalitaMultilingualNeural","velocidade":"-6%","cenas":[
+{"id":"abertura","visual":"abertura","destaque":["desenhos","configurações"],"fala":"Quando vários planetas se ligam por aspectos, eles formam desenhos no mapa. São as configurações."},
+{"id":"stellium","visual":"stellium","destaque":["stellium","juntos"],"fala":"O stellium é um grupo de três ou mais planetas juntos, no mesmo signo ou na mesma casa. Ali mora um assunto forte da vida."},
+{"id":"gtrigono","visual":"gtrigono","destaque":["triângulo","talento"],"fala":"O grande trígono é um triângulo feito de três trígonos. Mostra um talento que flui fácil."},
+{"id":"tquadrada","visual":"tquadrada","destaque":["ápice","cresce"],"fala":"Na T-quadrada, dois planetas em oposição fazem quadratura com um terceiro, o ápice. É ali que a pessoa sente a pressão, e é ali que ela cresce."},
+{"id":"cruz","visual":"cruz","destaque":["cruz","equilíbrio"],"fala":"A grande cruz tem quatro planetas, com duas oposições e quatro quadraturas. É muita força, e pede muito equilíbrio."},
+{"id":"yod","visual":"yod","destaque":["Yod","missão"],"fala":"No Yod, dois planetas em sextil apontam juntos para um terceiro, como um dedo. Ele fala de uma missão especial."},
+{"id":"dica","visual":"dica","destaque":["cuidado","planetas"],"fala":"Mas cuidado: um desenho sozinho não diz tudo. É preciso ver quais planetas fazem parte dele."},
+{"id":"resumo","visual":"resumo","destaque":["concentra","flui","pressiona","equilíbrio"],"fala":"Vamos recordar: o stellium concentra, o grande trígono flui, a T-quadrada pressiona e a grande cruz pede equilíbrio. Agora faça o exercício da aula. Até a próxima!"}]}
