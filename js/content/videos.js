@@ -143,6 +143,30 @@ export const VIDEOS = [
   "arquivo": "media/videos/v18.mp4",
   "capa": "media/videos/v18.jpg",
   "duracao": "1min52"
+ },
+ {
+  "id": "v19",
+  "modulo": "m10",
+  "titulo": "Parte 2 · Mais desenhos e o formato do mapa",
+  "arquivo": "media/videos/v19.mp4",
+  "capa": "media/videos/v19.jpg",
+  "duracao": "1min57"
+ },
+ {
+  "id": "v20",
+  "modulo": "m11",
+  "titulo": "Parte 2 · Lendo um mapa de verdade",
+  "arquivo": "media/videos/v20.mp4",
+  "capa": "media/videos/v20.jpg",
+  "duracao": "2min04"
+ },
+ {
+  "id": "v21",
+  "modulo": "m12",
+  "titulo": "Parte 2 · Juntando tudo, com mais exemplos",
+  "arquivo": "media/videos/v21.mp4",
+  "capa": "media/videos/v21.jpg",
+  "duracao": "1min50"
  }
 ];
 export const videosDo = (mid) => VIDEOS.filter(v => v.modulo === mid);

@@ -1,0 +1,13 @@
+{"titulo":"Parte 2 · Lendo um mapa de verdade","faixa":"ASTROLOGIA · MÓDULO 11 · PARTE 2","voz":"pt-BR-ThalitaMultilingualNeural","velocidade":"-6%","cenas":[
+{"id":"abertura","visual":"abertura","destaque":["inteiro","exemplo"],"fala":"Hoje vamos ler um mapa inteiro, juntas, seguindo a receita passo a passo. É um mapa de exemplo, feito para aprender."},
+{"id":"dados","visual":"dados","destaque":["dados","Libra"],"fala":"Primeiro passo: os dados. Vamos supor que a hora está certa e que o Ascendente ficou em Libra."},
+{"id":"casas","visual":"casas","destaque":["Inteiros","Virgem"],"fala":"Com Signos Inteiros, Libra é a casa um, Escorpião a casa dois, e assim por diante, até Virgem na casa doze."},
+{"id":"regente","visual":"regente","destaque":["Vênus","lar"],"fala":"O regente de Libra é Vênus. E Vênus está em Capricórnio, na casa quatro. A vida dessa pessoa se volta para o lar e para a família."},
+{"id":"luzes","visual":"luzes","destaque":["Sol","Lua"],"fala":"Agora, as luzes. O Sol está em Áries, na casa sete: exaltado, brilhando nas parcerias. A Lua está em Câncer, na casa dez: em domicílio, cuidando da carreira e da imagem pública."},
+{"id":"marte","visual":"marte","destaque":["Marte","exaltado"],"fala":"Marte está em Capricórnio, também na casa quatro, junto de Vênus. Ele está exaltado: muita energia dedicada a construir o lar."},
+{"id":"oposicao","visual":"oposicao","destaque":["oposição","carreira"],"fala":"Agora, os aspectos. A Lua faz oposição a Marte e Vênus: casa dez contra casa quatro, carreira contra lar."},
+{"id":"tquadrada","visual":"tquadrada","destaque":["quadratura","ápice"],"fala":"E o Sol faz quadratura com os dois lados. Isso forma uma T-quadrada, com o Sol no ápice."},
+{"id":"cardinais","visual":"cardinais","destaque":["cardinais","iniciativa"],"fala":"Repare que quase tudo está em signos cardinais: Libra, Áries, Câncer e Capricórnio. É uma pessoa de iniciativa, que começa coisas."},
+{"id":"tema","visual":"tema","destaque":["repete","tema"],"fala":"O que se repete? O eixo lar e carreira aparece no regente do Ascendente, na Lua e na oposição. Esse é o tema central: equilibrar a casa e o mundo."},
+{"id":"saida","visual":"saida","destaque":["saída","parcerias"],"fala":"E o Sol no ápice, na casa sete, mostra a saída: as parcerias ajudam a resolver essa tensão. Bem a cara de um Ascendente em Libra."},
+{"id":"resumo","visual":"resumo","destaque":["dados","tema"],"fala":"Vamos recordar: dados, Ascendente e regente, luzes, planetas, aspectos e, por fim, o tema que se repete. Agora é a sua vez: faça o exercício da aula. Até a próxima!"}]}
